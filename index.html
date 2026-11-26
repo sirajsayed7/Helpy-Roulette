@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0758d9">
+  <title>Helpy Giveaway Roulette</title>
+  <link rel="stylesheet" href="./wide.css">
+</head>
+<body>
+  <main class="stage" aria-label="Helpy giveaway winner roulette">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="orbit orbit-one" aria-hidden="true"></div>
+    <div class="orbit orbit-two" aria-hidden="true"></div>
+
+    <section class="wide-layout">
+      <div class="machine">
+        <div class="reel-shell">
+          <div class="reel-window" id="reelWindow" aria-label="Spinning participant names">
+            <div class="reel-track" id="reelTrack"></div>
+            <div class="selector" aria-hidden="true"><span class="selector-pointer left"></span><span class="selector-pointer right"></span><span class="selector-shine"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="winnerAnnouncement" class="sr-only" role="status" aria-live="polite"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </main>
+
+  <dialog id="namesDialog" class="names-dialog" aria-labelledby="dialogTitle">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-header"><div><span class="dialog-kicker">GIVEAWAY SETUP</span><h2 id="dialogTitle">Your participant names</h2></div><button class="close-button" id="closeDialog" value="cancel" aria-label="Close">×</button></div>
+      <p>Put one name on each line. The reel starts with 20 sample names; replace them before your real draw.</p>
+      <label for="namesInput">PARTICIPANTS <span id="nameCount">20 names</span></label>
+      <textarea id="namesInput" spellcheck="false" rows="12"></textarea>
+      <div class="dialog-error" id="dialogError" role="alert"></div>
+      <div class="dialog-actions"><button id="resetNames" type="button" class="reset-button">Restore sample names</button><button id="saveNames" type="button" class="save-button">Save names</button></div>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
